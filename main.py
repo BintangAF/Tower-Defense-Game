@@ -64,7 +64,7 @@ arrow_stand = pygame.transform.rotozoom(arrow_stand, 90, 1)
 arrow_rect = bow_stand.get_rect(center=(360, 210))
 
 # Text
-sm_font = pygame.font.Font(None, 10)
+sm_font = pygame.font.Font(None, 23)
 title_font = pygame.font.Font(None, 45)
 font = pygame.font.Font(None, 40)
 title_text = title_font.render('Tower Defense', False, '#F5C857')
@@ -74,6 +74,10 @@ message_rect = message_text.get_rect(center = (SCREEN_WIDTH // 2, 350))
 
 win_text = font.render('You have defeated all the enemies', False, '#FFEE91')
 win_rect = win_text.get_rect(center = (SCREEN_WIDTH // 2, 350))
+
+objective_bg = pygame.Surface((180, 25), pygame.SRCALPHA)
+objective_bg.fill((0,0,0, 128))
+objective_bg_rect = objective_bg.get_rect(topleft=(0, 0))
 
 kill_count = 0
 
@@ -125,9 +129,11 @@ while True:
         arrow_group.draw(screen)
         enemy_group.draw(screen)
     
-        kill_score = font.render(f"{kill_count}", False, 'white')
-        kill_rect = kill_score.get_rect(topleft=(10,10))
-        screen.blit(kill_score, kill_rect)
+        screen.blit(objective_bg, objective_bg_rect)
+   
+        remaining_enemies = sm_font.render(f"Remaining Enemies: {TARGET_KILL - kill_count}", True, 'white')
+        kill_rect = remaining_enemies.get_rect(topleft=(5,5))
+        screen.blit(remaining_enemies, kill_rect)
     
     else:
         bg_music.stop()
